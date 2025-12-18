@@ -1,6 +1,7 @@
 # 💬 말하면서 배우는 CS 지식 AI 학습 서비스, Talk It
 
 <div align="center">
+  프로젝트 소개 이미지는 아직 미완성이라 대체 이미지를 삽입했습니다.
   <img width="1039" height="493" alt="이미지" src="https://github.com/user-attachments/assets/4a877f6a-01b4-47d6-8380-42e71d3b993e" />
   <br/>
   <br/>
