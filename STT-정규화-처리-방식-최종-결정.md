@@ -127,5 +127,6 @@ LLM의 언어 제약과 기술 용어 표준화 정책 간 충돌을 어떻게 �
 
 ---
 
-[노션 - 헷 노트 - STT 정규화 처리 방식 최종 결정](https://www.notion.so/STT-2f4d2bdba92980af8edffbdb14d1b516?source=copy_link)
-[노션 - 헷 노트 - STT 정규화 처리 방식 최종 결정 - 음차 변환 처리 구조 변경 1차](https://www.notion.so/1-2f4d2bdba92980d181daf9b3c574ecb7?source=copy_link)
+- [노션 - 헷 노트 - STT 정규화 처리 방식 최종 결정](https://www.notion.so/STT-2f4d2bdba92980af8edffbdb14d1b516?source=copy_link)
+
+- [노션 - 헷 노트 - STT 정규화 처리 방식 최종 결정 - 음차 변환 처리 구조 변경 1차](https://www.notion.so/1-2f4d2bdba92980d181daf9b3c574ecb7?source=copy_link)
