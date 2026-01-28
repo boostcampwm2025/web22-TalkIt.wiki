@@ -203,3 +203,7 @@ LLM 출력이 입력 언어와 일치하지 않는 경우, 해당 결과를 비�
 프롬프트를 통해 모델의 역할을 **“텍스트 편집기”로 명확히 제한**하고,  
 출력 언어·기술 용어 변환·질문 처리 규칙을 명시함으로써  
 본 문제를 구조적으로 해결하였다.
+
+---
+
+[노션 - 헷 노트 - final-normalize Bug](https://www.notion.so/final-normalize-Bug-2f4d2bdba929805fa086f3597f4d7e0f?source=copy_link)
