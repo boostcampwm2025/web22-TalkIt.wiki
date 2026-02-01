@@ -242,3 +242,5 @@ https://typicode.github.io/husky/
 https://git-scm.com/book/ko/v2/Git%EB%A7%9E%EC%B6%A4-Git-Hooks
 
 https://library.gabia.com/contents/8492/
+---
+- [노션 - Git Hooks J052 김연신 (싱)](https://www.notion.so/Git-Hooks-2cbd2bdba9298024ac86ff4d645de88a?source=copy_link)
