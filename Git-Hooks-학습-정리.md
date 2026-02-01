@@ -9,6 +9,7 @@ git hooks는 `git commit`, `git push` 같은 특정 명령어(이벤트)가 실�
 
 - 위치: 훅은 `.git/hooks`디렉토리에 저장합니다.
 - hooks 디렉토리에는 기본적으로 `.sample`  확장자가 붙은 예제 스크립트 파일들이 존재합니다. 여기서 사용할 스크립트 파일에서 `.sample` 만 지워주면 훅을 사용할 수 있습니다.
+<img width="1256" height="78" alt="image" src="https://github.com/user-attachments/assets/912ab187-46b9-433f-bbe8-8a3627486356" />
 
 ### 클라이언트 훅
 
@@ -130,7 +131,7 @@ echo "🐶 Husky is working!"
 
 이 후 아무 커밋이나 시도했을 때
 
-![image.png](attachment:11c6bc17-3b63-4933-8d00-dba033083ec1:image.png)
+<img width="319" height="136" alt="image" src="https://github.com/user-attachments/assets/44c7152b-e8a3-42ae-867d-e32abf3cac1f" />
 
 > `pre-commit` 스크립트에 `pnpm test` 가 기본으로 설정되어 있는데 아직 테스트 설정이 되어있지 않아 발생한 에러, 허스키를 통한 pre-commit 설정은 정상적으로 됐음을 확인!
 > 
