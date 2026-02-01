@@ -42,6 +42,7 @@
 - [📌 Turborepo 모노레포에서 shared 패키지의 ESM/CJS 호환 문제](Turborepo-모노레포에서-shared-패키지의-ESM,CJS-호환-문제-해결)
 
 ### 🧑‍🎓 의사 결정
+- [📌 Shared 패키지 Type Definition 전략](Type-vs-Interface)
 - [📌 사용자 인증 전략](사용자-인증-전략)
 - [📌 STT 정규화 처리 방식 최종 결정](STT-정규화-처리-방식-최종-결정)
 - [📌 평가 및 피드백 기능 설계 전략](평가-및-피드백-기능-설계-전략)
