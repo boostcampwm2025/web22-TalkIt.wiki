@@ -160,3 +160,5 @@ CLOVA Speech는 **길이가 긴 오디오·비디오 파일**을 전제로 설�
 다만 CLOVA Speech는 confidence, 화자 정보, 세그먼트 결과를 제공하기 때문에
 
 **사후 분석이나 보정에는 더 유리**합니다.
+---
+- [노션 - Clova Speech vs Clova Speech Recognition J174 윤혜정 (햇)](https://www.notion.so/CLOVA-Speech-vs-CLOVA-Speech-Recognition-2cbd2bdba92980138fdefc044772bd68?source=copy_link)
