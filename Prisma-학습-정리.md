@@ -175,3 +175,6 @@ export default prisma;`
 ### 🏁 마치며
 
 Prisma는 SQL 문법의 복잡함을 추상화하면서도, 개발자가 실수하지 않도록 **타입 자동완성**을 통해 가이드를 제공합니다. 처음에는 `schema.prisma` 문법이 낯설 수 있지만, 한 번 익숙해지면 생산성이 비약적으로 상승하는 것을 경험하실 수 있을 것입니다.
+
+---
+- [노션 - Prisma J174 윤혜정 (햇)](https://www.notion.so/Prisma-2e6d2bdba92980c7a22eef0a075192b8?source=copy_link)
