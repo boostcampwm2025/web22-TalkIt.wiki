@@ -119,3 +119,8 @@ export class CreateUserRequestDto implements CreateUserRequest {
 * [TypeScript Performance: Preferring Interfaces Over Intersections](https://github.com/microsoft/TypeScript/wiki/Performance#preferring-interfaces-over-intersections)
 * [SK C&C Tech Blog: Type vs Interface](https://devocean.sk.com/blog/techBoardDetail.do?ID=165230&boardType=techBlog)
 * [F-Lab Insight: TypeScript Type vs Interface](https://f-lab.kr/insight/typescript-type-vs-interface-20240801)
+
+---
+
+- [노션 - Type vs Interface J052 김연신 (싱)](https://www.notion.so/Type-vs-Interface-2cbd2bdba92980e8b9e4e80cc7e88fc0?source=copy_link)
+- [노션 - Type Alias vs Interface 생각 정리 J180 이다은 (땅)](https://www.notion.so/Type-Alias-vs-Interface-2cad2bdba92980889797d8305ba95145?source=copy_link)
