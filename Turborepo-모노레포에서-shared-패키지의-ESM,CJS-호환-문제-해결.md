@@ -140,3 +140,7 @@ v22.18.0 이상을 사용하는 팀원은 Node.js가 `@repo/shared`의 `.ts` 파
 - [Node.js v22.18.0 Release Blog](https://nodejs.org/en/blog/release/v22.18.0)
 - [Marco Ippolito's announcement on X](https://x.com/satanacchio/status/1951146917766803461)
 - [Related issue: node 22.18 breaks npm package because of experimental-strip-types](https://github.com/nodejs/node/issues/59364)
+
+---
+
+[노션 - Turborepo 모노레포에서 shared 패키지의 ESM/CJS 호환 문제 해결 J180 이다은 (땅)](https://www.notion.so/Turborepo-shared-ESM-CJS-2f7d2bdba929809295aef3b01def3646?source=copy_link)
