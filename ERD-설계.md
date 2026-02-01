@@ -1,19 +1,21 @@
 ```mermaid
+
 erDiagram
     %% 1. 사용자 및 인증 (User & Auth)
     USERS {
-        bigint id PK
+        int id PK
         string email "Nullable (OAuth)"
         string nickname
         string bio
         string profile_image_url
+        string currentRefreshToken "Nullable"
         datetime created_at
         datetime updated_at
     }
 
     USER_OAUTH {
-        bigint id PK
-        bigint user_id FK
+        int id PK
+        int user_id FK
         string provider "local, google, kakao"
         string provider_user_id "OAuth ID / Email"
         string password_hash "Nullable"
@@ -21,15 +23,15 @@ erDiagram
     }
 
     USER_CREDITS {
-        bigint id PK
-        bigint user_id FK
+        int id PK
+        int user_id FK
         int amount "-1, +5"
         string reason "ANSWER, REWARD"
         datetime created_at
     }
   
     USER_STATS {
-        bigint user_id PK,FK "1:1 매핑"
+        int user_id PK,FK "1:1 매핑"
         int level
         int current_xp
         int streak_days
@@ -40,9 +42,11 @@ erDiagram
 
     %% 2. 학습 콘텐츠 (Content)
     QUESTIONS {
-        bigint id PK
+        int id PK
         text content
-        text guide
+        json mustInclude
+        varchar topicId
+        char contentHash
         string category "OS, NETWORK..."
         string difficulty "EASY, MEDIUM, HARD"
         int time_limit_sec
@@ -50,27 +54,57 @@ erDiagram
     }
 
     QUESTION_RUBRIC_ITEMS {
-        bigint id PK
-        bigint question_id FK
+        int id PK
+        int question_id FK
         text keywords_text
         float weight
+    }
+    
+    EXTRA_QUESTIONS {
+        int id PK
+        int session_id FK
+        int parent_answer_id FK
+        text content
+        json must_include
+        string category
+        string difficulty
+        int time_limit_sec
+        int depth
+        datetime created_at
+    }
+    
+    %% 세션
+    SESSIONS {
+        int id PK
+        int user_id FK
+        string status "ACTIVE, COMPLETED"
+        int total_score
+        int total_time_sec
+        json gained_xp "상세 내역 {baseXp:100, difficultyBonus:50, deepDiveBonus:60}"
+        int current_question_count 
+        string category "OS, NETWORK, DATABASE, STRUCTURE"
+        string difficulty "EASY, MEDIUM, HARD"
+        datetime started_at
+        datetime completed_at
     }
 
     %% 3. 학습 기록 (Activity)
     USER_ANSWERS {
-        bigint answer_id PK
-        bigint user_id FK
-        bigint question_id FK
-        text answer_text "STT 결과 + 수정본"
+        int id PK
+        int user_id FK
+        int session_id FK
+        int question_id FK "Nullable"
+        int extra_question_id FK "Nullable"
+        text answer_text
         int time_spent_sec
         int overall_score
-        json feedback_json "강점/약점/키워드"
+        json feedback_json
         datetime created_at
     }
 
     %% 4. 게이미피케이션 (Gamification)
     BADGES {
-        bigint id PK
+        int id PK
         string name
         string description
         string condition
@@ -80,9 +114,9 @@ erDiagram
     }
 
     USER_BADGES {
-        bigint id PK
-        bigint user_id FK
-        bigint badge_id FK
+        int id PK
+        int user_id FK
+        int badge_id FK
         datetime created_at
     }
 
@@ -97,10 +131,17 @@ erDiagram
     USERS ||--|| USER_STATS : "has_summary"
     
     USERS ||--o{ USER_ANSWERS : "submits"
-    QUESTIONS ||--o{ USER_ANSWERS : "answered_in"
+    
+    QUESTIONS ||--o{ USER_ANSWERS : "answered_in (normal)"
+    EXTRA_QUESTIONS ||--o{ USER_ANSWERS : "answered_in (Tail)"
     
     QUESTIONS ||--o{ QUESTION_RUBRIC_ITEMS : "evaluated_by"
+    QUESTIONS ||..o{ EXTRA_QUESTIONS : "references"
+    
+    USERS ||--o{ SESSIONS : "starts"
+		SESSIONS ||--o{ USER_ANSWERS : "contains"
     
     USERS ||--o{ USER_BADGES : "earns"
     BADGES ||--o{ USER_BADGES : "awarded_to"
+
 ```

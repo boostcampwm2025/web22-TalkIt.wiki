@@ -1,10 +1,11 @@
 # 💬 말하면서 배우는 CS 지식 AI 학습 서비스, Talk It
 
 <div align="center">
-  프로젝트 소개 이미지는 아직 미완성이라 대체 이미지를 삽입했습니다.
-  <img width="1039" height="493" alt="이미지" src="https://github.com/user-attachments/assets/4a877f6a-01b4-47d6-8380-42e71d3b993e" />
-  <br/>
-  <br/>
+
+  [![Gemini-Generated-Image-1valf71valf71val.png](https://i.postimg.cc/VvvHKk1n/Gemini-Generated-Image-1valf71valf71val.png)](https://postimg.cc/ctqmHZvL)
+
+
+
   <a href="https://www.notion.so/Web22-2c3d2bdba92980ac820aed84d0d4e12d?source=copy_link">팀 노션</a>
   &nbsp;|&nbsp;
   <a href="https://www.figma.com/board/CT49cFNdGPoucTTtq4UJ3u/%ED%95%B4%EB%82%BC-%ED%8C%80%EC%9D%98-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8?node-id=0-1&t=Wa9hhFvaDmqi3BrX-1">팀 스프린트 캔버스</a>
@@ -12,8 +13,7 @@
   <a href="https://www.figma.com/design/pdCdKem74PweQIl0hVt049/%ED%95%B4%EB%82%BC-%ED%8C%80%EC%9D%98-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%94%94%EC%9E%90%EC%9D%B8?node-id=0-1&t=ovdnjVtuWWmxYeGe-1">팀 피그마</a>
 </div>
 
-<br/>
-<br/>
+  > **👉 Talk It 서비스 바로가기:** [https://talk-it-it.duckdns.org/](https://talk-it-it.duckdns.org/)
 
 ## 👥 **팀원 소개**
 

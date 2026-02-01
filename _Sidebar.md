@@ -32,19 +32,27 @@
 - [📌 STT final-Normalize 버그 개선](STT-final-Normalize-버그-개선)
 - [📌 꼬리질문 생성 로직 개선](꼬리질문-생성-로직-개선)
 - [📌 사용자 인증 구현 상세 및 트레이드오프](사용자-인증-구현-상세-및-트레이드오프)
+- [📌 문제 은행(Question Factory) 파이프라인 개선 설계](문제-은행-파이프라인-설계)
 
 #### ✨ 프론트엔드
 - [📌 상태 초기화 미동작 이슈 해결](상태-초기화-미동작-이슈-해결)
 
+#### ⚙️ 공통
+- [📌 Turborepo 모노레포에서 shared 패키지의 ESM/CJS 호환 문제](Turborepo-모노레포에서-shared-패키지의-ESM,CJS-호환-문제-해결)
+
 ### 🧑‍🎓 의사 결정
 - [📌 사용자 인증 전략](사용자-인증-전략)
-
 - [📌 STT 정규화 처리 방식 최종 결정](STT-정규화-처리-방식-최종-결정)
 - [📌 평가 및 피드백 기능 설계 전략](평가-및-피드백-기능-설계-전략)
 - [📌 학습 세션에 대한 AI 페어 설계](학습-세션에-대한-AI-페어-설계)
 - [📌 클라이언트 녹음 전송 및 오디오 포맷 전략](클라이언트-녹음-전송-및-오디오-포맷-전략)
 - [📌 HTTP Client 선택에 대한 기술 논의 정리](HTTP-Client-선택에-대한-기술-논의-정리)
+- [📌 CLOVA Speech vs CLOVA Speech Recognition](Clova-Speech-vs-Clova-Speech-Recognition)
 
+## 🏫 학습 문서
+- [📚 Tastack Router 관련 학습 정리](Tanstack-Router-학습-정리)
+- [📚 Git Hooks + Husky](Git-Hooks-학습-정리)
+- [📚 Prisma 학습 정리](Prisma-학습-정리)
 
 ## 🧾 팀 기록
 
