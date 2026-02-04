@@ -153,10 +153,182 @@ temperature 등 파라미터 범위를 검증해 **Invalid parameter 오류를 �
 효과를 얻을 수 있었습니다.
 
 ---
+## 실험 환경 및 조건
+
+본 실험은 다음과 같은 조건에서 수행되었다.
+
+- 실행 방식: BullMQ 기반 비동기 Job 처리
+- 비교 대상:
+  - 개선 전: Golden / Evaluation / Feedback 분산 호출 구조
+  - 개선 후: Evaluation + Feedback 단일 호출 + Golden 캐시
+- 동시성:
+  - 단일 실행 (동시성 1)
+  - 2개 요청 동시 실행
+- 모델:
+  - 개선 전: HCX-007
+  - 개선 후: HCX-003
+- 출력 제한:
+  - 피드백 항목 수 및 문장 길이 제한 적용
+- 측정 기준:
+  - Job 시작 ~ `job:done` 로그까지의 전체 처리 시간
+  - LLM 호출 latency는 로그에 기록된 `latency_ms` 기준
+---
+
+### 개선 전 – 단일 실행 (동시성 1)
+
+아래 로그는 평가/피드백 파이프라인을 **단일 요청(동시성 1)** 으로 실행했을 때의 결과이다.
+
+- Golden 생성, 평가, 피드백이 각각 **개별 LLM 호출**로 수행됨
+- 정상 응답과 실패 응답이 혼재
+- JSON 응답 파싱 실패(`response validation failed`)가 간헐적으로 발생
+- 단일 실행임에도 LLM 호출 횟수가 많아 latency가 누적됨
+
+<img width="623" height="272" alt="스크린샷 2026-02-04 오후 3 03 40" src="https://github.com/user-attachments/assets/38bd8a0d-be8f-4470-81f5-d04845d7c42b" />
+
+
+
+
+단일 요청에서는 전체 파이프라인이 동작하나,
+이미 이 단계에서 **불필요하게 많은 LLM 호출과 토큰 소모**가 발생하고 있음을 확인할 수 있다.
+
+### 개선 전 – 2개 동시 실행
+
+아래 로그는 동일한 파이프라인을 **2개 요청 동시 실행**했을 때의 결과이다.
+
+- LLM 호출이 짧은 시간에 집중되며 rate-limit에 빠르게 도달
+- 다수의 `error=CL0VA response validation failed` 발생
+- 평가(Eval), 피드백(Feedback), Golden 단계 전반에서 실패 로그 반복
+- 일부 job은 실패 후 재시도되며 큐 지연이 누적됨
+
+동시성 증가 시 QPM 한도를 초과하면서,
+파이프라인 전체가 **불안정한 상태로 진입**함을 확인할 수 있다.
+
+이는 기존 구조가 **동시 요청 증가에 대응하지 못하는 구조**였음을 보여준다.
+
+<img width="632" height="409" alt="스크린샷 2026-02-04 오후 3 10 39" src="https://github.com/user-attachments/assets/3fb2ee52-b4ec-471c-a828-3671a9e0e370" />
+
+
+> 특히 JSON validation 실패와 rate-limit 관련 오류가
+> Golden / Evaluation / Feedback 단계 전반에서 동시에 발생하는 점은,
+> LLM 호출이 분산된 기존 구조 자체가 병목의 원인임을 보여준다.
+
+---
+## 개선 후 실행 로그
+
+개선 후 구조에서는 평가/피드백 로직을 단일 LLM 호출로 통합하고,
+Golden 캐시 및 BullMQ limiter를 적용한 상태에서 로그를 확인하였다.
+
+---
+
+### 개선 후 – 단일 실행 (동시성 1)
+
+아래 로그는 **단일 요청(동시성 1)** 실행 시의 결과이다.
+
+- 평가(Evaluation) 단계에서 issues / feedback이 **단일 LLM 호출**로 정상 반환
+- JSON 응답이 구조적으로 안정되어 `response validation failed` 로그 미발생
+- Golden 생성은 캐시 또는 단일 호출로 처리
+- 전체 파이프라인이 `job:done`까지 안정적으로 완료
+
+<img width="643" height="234" alt="스크린샷 2026-02-04 오후 3 21 04" src="https://github.com/user-attachments/assets/94786077-65f4-4a90-9cbf-a0a86fae152e" />
+
+
+
+기존 구조 대비 LLM 호출 수가 감소하면서,
+단일 요청 기준에서도 **latency와 토큰 사용량이 예측 가능한 형태**로 정리되었음을 확인할 수 있다.
+
+### 개선 후 – 2개 동시 실행
+
+아래 로그는 **2개 요청을 동시에 실행**했을 때의 결과이다.
+
+- 두 요청 모두 Evaluation / Feedback / Golden 단계에서 정상 처리
+- rate-limit 관련 오류(429, validation failed) 미발생
+- BullMQ limiter에 의해 요청 속도가 제어되며,
+  LLM QPM 한도를 초과하지 않는 범위에서 순차적으로 처리됨
+- 모든 job이 `job:done` 상태로 정상 종료
+
+<img width="628" height="610" alt="image" src="https://github.com/user-attachments/assets/a30e64c9-4cc7-4918-963d-d0e7eca767ee" />
+
+<img width="632" height="56" alt="image" src="https://github.com/user-attachments/assets/7f1dbefb-5ee9-490e-bc6f-ce7ed65e32b7" />
+
+
+
+개선 전과 달리 동시 요청 상황에서도
+파이프라인 전체가 **안정적으로 동작**하며,
+동시성 증가가 곧바로 실패로 이어지지 않음을 확인할 수 있다.
+
+---
+## 개선 전 / 개선 후 비교
+
+| 항목 | 개선 전 | 개선 후 |
+| --- | --- | --- |
+| LLM 호출 구조 | Golden / Eval / Feedback 분산 호출 | Eval + Feedback 단일 호출 |
+| 단일 실행 안정성 | 간헐적 validation 실패 | 안정적 |
+| 동시 실행 안정성 | 즉시 실패 및 재시도 반복 | 정상 처리 |
+| Rate-limit 대응 | 없음 | BullMQ limiter 적용 |
+| JSON 파싱 안정성 | 낮음 | 높음 |
+| QPM 부담 | 높음 | 대폭 감소 |
+| TPM 예측 가능성 | 낮음 | 출력 제한으로 안정화 |
+
+기존 구조에서는 동시성 증가 시 바로 실패로 이어졌으나,
+개선 후 구조에서는 **동시 실행 환경에서도 안정적인 처리 흐름**을 유지함을 로그로 확인할 수 있다.
+
+## 응답시간 비교 (Latency)
+
+아래 응답시간은 실제 실행 로그에 기록된 `latency_ms` 값을 기준으로 정리하였다.
+
+---
+
+### 개선 전 응답시간
+
+#### 단일 실행 (동시성 1)
+
+- Golden / Evaluation / Feedback 단계가 **각각 개별 LLM 호출**
+- 요청 1건당 여러 번의 LLM 호출이 직렬로 수행됨
+- 각 호출마다 수 초 단위 latency 발생
+
+
+→ **전체 파이프라인 완료까지 누적 latency가 증가**
+
+#### 2개 동시 실행
+
+- LLM 호출이 짧은 시간에 집중되며 rate-limit 발생
+- 다수의 요청이 실패하거나 재시도됨
+- 일부 job은 정상 완료되지 못하고 지연 또는 실패
+
+→ **실질적인 응답시간 예측 불가**
+(요청에 따라 수 초 ~ 실패까지 편차 큼)
+
+---
+
+### 개선 후 응답시간
+
+#### 단일 실행 (동시성 1)
+
+- Evaluation + Feedback이 **단일 LLM 호출**로 처리
+- Golden 생성 또한 캐시 또는 단일 호출로 제한
+
+로그 기준:
+- LLM Evaluation 호출 latency: **약 5~8초**
+- 전체 파이프라인이 단일 흐름으로 안정적으로 완료
+
+→ **응답시간이 예측 가능하고 일정한 형태로 수렴**
+
+#### 2개 동시 실행
+
+- BullMQ limiter에 의해 요청 속도 제어
+- 두 요청 모두 순차적으로 처리되며 실패 없이 완료
+
+로그 기준:
+- 각 요청의 LLM 호출 latency: **약 5~15초 범위**
+- 동시 실행 상황에서도 응답시간 급증 없음
+
+→ 동시성 증가에도 **응답시간이 선형적으로 증가하지 않음**
+
+
 
 ## 개선 결과
 
-- 동일 동시성 기준 **전체 처리 지연 감소** : 5분 -> 10초 내외
+- 동일 동시성 기준 **전체 처리 지연 감소** 
 - **429(Too Many Requests)** 발생 빈도 감소
 - JSON 응답 안정성 향상으로 **파싱 실패 감소**
 - Golden 캐시 및 호출 통합으로 **LLM 호출 수 대폭 감소**
