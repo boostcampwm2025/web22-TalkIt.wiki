@@ -355,3 +355,10 @@ Golden 캐시 및 BullMQ limiter를 적용한 상태에서 로그를 확인하�
 - Prisma 마이그레이션 및 클라이언트 재생성
 - limiter / concurrency 값 단계적 튜닝
 - 로그 기반 QPM / TPM 지속 모니터링
+
+---
+## 문서 및 이슈
+- [노션 - 헷 노트 - 평가 피드백 로직 리팩토링 v2](https://www.notion.so/v2-2fad2bdba9298072b643f1396125d553)
+- [이슈 - [fix] 평가 피드백 응답실패 버그 개선 (HCX-003 다운그레이드 ver.) #162 ](https://github.com/boostcampwm2025/web22-TalkIt/issues/162)
+
+> 해당 실험은 162번 이슈에 올라가있으나, 실험이므로, merge는 되지 않았습니다.
