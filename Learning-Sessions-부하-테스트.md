@@ -218,7 +218,7 @@ Unable to start a transaction in the given time (P2028)
 
 ---
 
-## 10. 권장 후속 액션
+## 10. 추후 개선 및 추가 테스트 사항
 
 ### DB 계층
 - 커넥션 풀 사이즈 조정
@@ -244,13 +244,12 @@ Unable to start a transaction in the given time (P2028)
 ## 11. 결론
 
 본 테스트는 시스템이 언제 실패하는지가 아니라,
-**언제부터 사용자 경험이 붕괴되기 시작하는지를 명확히 보여준다.**
+**언제부터 사용자 경험이 무너지기 시작하는지를 보여준다.**
 
 현재 시스템은 기능적으로는 정상이나,
 성능 측면에서는 임계점에 근접해 있다.
 
-테일 지연에 대한 개선 없이는
-실서비스 확장 시 명확한 리스크가 존재한다.
+테일 지연에 대한 개선이 중요하다는 점을 깨달았다.
 
 ---
 - [노션 - 헷 노트 - Learning Sessions 부하 테스트](https://www.notion.so/Learning-Sessions-2fdd2bdba92980d388fdf884b1ec6387?source=copy_link)
