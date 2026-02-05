@@ -46,6 +46,7 @@
 
 #### ⚙️ 공통
 - [📌 Turborepo 모노레포에서 shared 패키지의 ESM/CJS 호환 문제](Turborepo-모노레포에서-shared-패키지의-ESM,CJS-호환-문제-해결)
+- [📌 Jest 테스트 환경 구성 트러블슈팅-모노레포 및 Zod 호환성 문제 해결](Jest-테스트-환경-구성-트러블슈팅-모노레포-및-Zod-호환성-문제-해결)
 
 ### 🧑‍🎓 의사 결정
 - [📌 Shared 패키지 Type Definition 전략](Type-vs-Interface)
