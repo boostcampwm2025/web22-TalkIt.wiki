@@ -32,6 +32,8 @@
 ### 📈 부하 테스트
 - [🤖 Learning-Sessions 부하 테스트](Learning-Sessions-부하-테스트)
 
+### 📈 E2E 테스트
+- [🧪 프론트엔드 E2E 테스트 핵심 시나리오](프론트엔드-E2E-테스트-핵심-시나리오)
 ### 🤔 트러블 슈팅
 #### 🔌 백엔드
 - [📌 STT final-Normalize 버그 개선](STT-final-Normalize-버그-개선)
