@@ -1,6 +1,7 @@
 # Jest 테스트 환경 구성 트러블슈팅: 모노레포 및 Zod 호환성 문제 해결
 #### 작성자: J052 김연신 (싱)
 
+---
 ## 0. 개요
 
 단위 테스트 환경을 구축하던 중 발생한 주요 에러들에 대한 해결 과정에 대해 정리하였습니다.
@@ -128,3 +129,5 @@ TypeError: zodSchema.openapi is not a function
     
 
 ---
+
+- [노션 - 싱 노트 - Jest 테스트 환경 구성 트러블슈팅 모노레포 및 Zod 호환성 문제 해결](https://www.notion.so/Jest-Zod-2fbd2bdba929804f8a9edc884f8e6b3e?source=copy_link)
