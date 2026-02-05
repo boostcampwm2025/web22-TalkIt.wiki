@@ -29,6 +29,9 @@
 - [4️⃣ 4주차 사용성 테스트](4주차-사용성-테스트)
 - [5️⃣ 5주차 사용성 테스트](5주차-사용성-테스트)
 
+### 📈 부하 테스트
+- [🤖 Learning-Sessions 부하 테스트](Learning-Sessions-부하-테스트)
+
 ### 🤔 트러블 슈팅
 #### 🔌 백엔드
 - [📌 STT final-Normalize 버그 개선](STT-final-Normalize-버그-개선)
