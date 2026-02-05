@@ -1,5 +1,7 @@
 # 📈 Learning Sessions 부하 테스트 상세 분석 (Locust)
 
+#### 작성자: J174 윤혜정 (헷)
+
 **Date**: 2026-02-04  
 **Target**: `http://localhost:3000`  
 **Tool**: Locust  
