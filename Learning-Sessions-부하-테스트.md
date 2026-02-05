@@ -9,6 +9,7 @@
 **Scenario**: Learning Sessions End-to-End Flow  
 
 ⚠️ 본 테스트는 **모든 LLM 호출을 mock 처리**한 상태에서 진행되었다.
+LLM 호출이 발생하는 평가로직이 CLOVA Studio API의 QPM, TPM 한계로 병목현상이 지속적으로 발생하는 관계로, mock 처리 후 진행
 
 ---
 
